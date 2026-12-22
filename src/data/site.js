@@ -48,17 +48,17 @@ export const goals = [
   {
     icon: 'megaphone',
     title: 'Raise Awareness',
-    text: "TODO: Short description of how you spread awareness about Alzheimer's.",
+    text: 'Alzheimer\'s steals memories, we make sure families are never invisible.',
   },
   {
     icon: 'heart',
     title: 'Support Families',
-    text: 'TODO: Short description of how you support families and caregivers.',
+    text: 'No caregiver should fight alone, we stand with them.',
   },
   {
     icon: 'flask',
     title: 'Fund Research',
-    text: 'TODO: Short description of the research or organizations you fundraise for.',
+    text: 'Every dollar fights for a cure, science, and care.',
   },
 ]
 
@@ -102,6 +102,6 @@ export const events = [
 
 export const donate = {
   heading: 'Support Us',
-  text: "TODO: Explain where donations go, e.g. Alzheimer's Association fundraisers or care packages for local families.",
+  text: "We donate whatever we make to Alzheimer’s Association so they can safely deliver the money to Alzheimer’s care and science. You will see your donation in the “donate now” link.",
   buttonLabel: 'Donate Here',
 }
