@@ -17,6 +17,17 @@ export function Events() {
           <div className="events-grid">
             {events.map((event) => (
               <article key={`${event.date}-${event.title}`} className="event-card">
+                {event.flyer && (
+                  <a
+                    className="event-flyer"
+                    href={`/flyers/${event.flyer}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Open full-size flyer"
+                  >
+                    <img src={`/flyers/${event.flyer}`} alt={`Flyer for ${event.title}`} loading="lazy" />
+                  </a>
+                )}
                 <span className="date-pill">{event.date}</span>
                 <h3>{event.title}</h3>
                 <p className="event-meta">

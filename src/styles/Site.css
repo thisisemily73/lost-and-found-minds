@@ -290,6 +290,28 @@ html {
   background-color: rgba(255, 255, 255, 0.35);
 }
 
+/* flyer/banner image at the top of an event card */
+.event-flyer {
+  display: block;
+  margin: -24px -24px 18px; /* stretch to the card's edges */
+  border-bottom: 2px solid var(--border-purple);
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.event-flyer img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain; /* show the whole flyer, never crop its text */
+  transition: transform 0.2s ease;
+}
+
+.event-flyer:hover img {
+  transform: scale(1.02);
+}
+
 .date-pill {
   display: inline-block;
   padding: 4px 14px;
