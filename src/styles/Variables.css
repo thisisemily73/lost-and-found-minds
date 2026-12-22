@@ -1,0 +1,27 @@
+:root {
+    /* Logo palette */
+    --lavender: #E5D4F3;      /* page background, matches the logo background */
+    --title-purple: #6A259A;  /* logo title, main buttons */
+    --ribbon-purple: #54237F; /* darkest ribbon purple: goal banner and contact/footer */
+    --border-purple: #7E4EB6; /* card and photo borders, nav line */
+
+    --background-color: var(--lavender);
+    --primary-color: var(--title-purple);
+    --secondary-color: var(--ribbon-purple);
+    --accent-color: var(--border-purple);
+    --accent-light: #9167cc;
+
+    --text-color: #1b1b1b;
+    --heading-color: var(--title-purple);
+
+    --button-bg: var(--title-purple);
+    --button-hover-bg: var(--ribbon-purple);
+    --button-text: var(--lavender);
+
+    --font-heading: 'Fredoka', 'Nunito', sans-serif; /* rounded + chunky, like the ribbon art */
+    --font-body: 'Nunito', sans-serif;
+
+    --radius: 14px;
+    --nav-height: 68px;
+    --max-width: 1100px;
+}

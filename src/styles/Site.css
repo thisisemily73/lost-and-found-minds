@@ -1,0 +1,499 @@
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+  /* stops the sticky nav from covering section headings */
+  scroll-margin-top: var(--nav-height);
+}
+
+.section h2 {
+  margin-top: 0;
+}
+
+/* Hand-drawn style headings */
+.section h2 {
+  font-size: 2.2rem;
+}
+
+/* Centered headings (used in the Support Us section) */
+.section .section-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.center {
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-block;
+  font-family: var(--font-heading);
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid var(--title-purple);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-solid {
+  background-color: var(--title-purple);
+  color: var(--lavender);
+}
+
+.btn-solid:hover {
+  background-color: var(--ribbon-purple);
+  border-color: var(--ribbon-purple);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--title-purple);
+}
+
+.btn-outline:hover {
+  background-color: var(--title-purple);
+  color: var(--lavender);
+}
+
+.btn-light {
+  background-color: var(--lavender);
+  color: var(--ribbon-purple);
+  border-color: var(--lavender);
+}
+
+.btn-light:hover {
+  background-color: #fff;
+}
+
+.btn-large {
+  padding: 16px 40px;
+  font-size: 1.2rem;
+}
+
+/* ============================================================
+   1. Navbar
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--lavender);
+  border-bottom: 1px solid var(--border-purple);
+}
+
+.navbar-inner {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--title-purple);
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navbar-links a:not(.btn) {
+  color: var(--ribbon-purple);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navbar-links a:not(.btn):hover {
+  color: var(--border-purple);
+}
+
+.navbar-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--border-purple);
+}
+
+.navbar-donate {
+  padding: 8px 20px;
+}
+
+.navbar-toggle {
+  display: none;
+  font-size: 1.6rem;
+  background: none;
+  color: var(--title-purple);
+  padding: 4px 10px;
+}
+
+.navbar-toggle:hover {
+  background: none;
+}
+
+@media (max-width: 760px) {
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 20px;
+    background-color: var(--lavender);
+    border-bottom: 1px solid var(--border-purple);
+  }
+
+  .navbar-links.is-open {
+    display: flex;
+  }
+}
+
+/* ============================================================
+   2. Hero
+   ============================================================ */
+.hero {
+  padding: 0 0 88px;
+  text-align: center;
+  margin-bottom: -180px;
+}
+
+.hero-banner {
+  margin: 0;
+  line-height: 0;
+}
+
+.hero-banner img {
+  display: block;
+  width: 100%;
+  max-width: 1600px;
+  height: auto;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: -128px;
+}
+
+/* ============================================================
+   3. Our Story
+   ============================================================ */
+.story {
+  max-width: 760px;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+/* ============================================================
+   4. Our Goal (inverted banner)
+   ============================================================ */
+.goal {
+  background-color: var(--ribbon-purple);
+  color: var(--lavender);
+  text-align: center;
+}
+
+.goal h2,
+.goal h3 {
+  color: var(--lavender);
+}
+
+.goal-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.goal-pillar h3 {
+  margin: 14px 0 8px;
+  font-size: 1.3rem;
+}
+
+.goal-pillar p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+@media (max-width: 760px) {
+  .goal-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   5. Events
+   ============================================================ */
+.events-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* keeps the cards centered however many there are */
+  gap: 24px;
+}
+
+.event-card {
+  flex: 0 1 320px;
+  border: 2px solid var(--border-purple);
+  border-radius: var(--radius);
+  padding: 24px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.date-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background-color: var(--title-purple);
+  color: var(--lavender);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.event-card h3 {
+  margin: 14px 0 6px;
+}
+
+.event-meta {
+  margin: 0 0 16px;
+}
+
+.event-link {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.event-link:hover {
+  text-decoration: underline;
+}
+
+/* ---- flower hill (bottom of Events, leading into Support Us) ---- */
+.events {
+  padding-bottom: 0;
+}
+
+.ground {
+  margin-top: 64px;
+  height: clamp(170px, 26vw, 420px); /* 26vw keeps the drawing's shape so no flower gets cut off */
+}
+
+.flowers {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* flowers start hidden, then grow when the hill scrolls into view */
+.flower-stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.flower-leaf,
+.flower-head {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+}
+
+.flowers.is-grown .flower-stem {
+  transition: stroke-dashoffset 0.9s ease-out var(--delay);
+  stroke-dashoffset: 0;
+}
+
+.flowers.is-grown .flower-leaf {
+  transition: transform 0.4s ease-out calc(var(--delay) + 0.5s);
+  transform: scale(1);
+}
+
+.flowers.is-grown .flower-head {
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--delay) + 0.8s);
+  transform: scale(1);
+}
+
+/* visitors who ask their device for less motion see the flowers fully grown */
+@media (prefers-reduced-motion: reduce) {
+  .flower-stem {
+    stroke-dashoffset: 0;
+    transition: none !important;
+  }
+
+  .flower-leaf,
+  .flower-head {
+    transform: none;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   6. Support Us (donate) + Contact + socials
+   ============================================================ */
+.support {
+  background-color: var(--ribbon-purple);
+  color: var(--lavender);
+  padding-top: 40px; /* the hill above already adds space */
+}
+
+.support .section-title {
+  color: var(--lavender);
+  margin-bottom: 16px;
+}
+
+.support-inner {
+  max-width: 620px;
+  text-align: center;
+}
+
+.support-donate p {
+  margin: 0 0 28px;
+  font-size: 1.1rem;
+}
+
+.support-plus {
+  margin: 40px 0 24px;
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.support-contact {
+  text-align: left;
+}
+
+.support-contact > p {
+  text-align: center;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lavender);
+  font-weight: bold;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid var(--border-purple);
+  background-color: var(--lavender);
+  color: var(--text-color);
+  font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 3px solid var(--border-purple);
+  outline-offset: 1px;
+}
+
+.contact-form .btn {
+  align-self: center;
+}
+
+.social-list {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.social-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border: 2px solid var(--border-purple);
+  border-radius: var(--radius);
+  color: var(--lavender);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.social-button:hover {
+  background-color: rgba(229, 212, 243, 0.12);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  background-color: var(--ribbon-purple);
+  color: var(--lavender);
+  text-align: center;
+  border-top: 1px solid var(--border-purple);
+  padding: 20px 0;
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+}
