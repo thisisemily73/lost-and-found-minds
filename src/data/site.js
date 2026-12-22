@@ -10,7 +10,7 @@ export const site = {
   logo: 'logo.png',
 
   // TODO: replace with real donation page (GoFundMe, Venmo, charity page...)
-  donateUrl: 'https://www.example.com/donate',
+  donateUrl: 'events.alz.org/fundraisers/alyapirincci/lost-and-found-minds',
 
   email: 'lostandfoundminds0@gmail.com',
 
