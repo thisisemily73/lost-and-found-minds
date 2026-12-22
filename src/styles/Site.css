@@ -217,13 +217,19 @@ html {
 .hero-banner {
   margin: 0;
   line-height: 0;
+  overflow: hidden; /* trims the extra width below so the page never scrolls sideways */
 }
 
+/* Always as wide as the screen: the wing runs off the left edge and the
+   ribbon tip touches the right edge. The tip sits at ~99% of the artwork's
+   width, so it's drawn 1% wider. Raise this to push the ribbon further off
+   the right edge. */
 .hero-banner img {
   display: block;
-  width: 100%;
-  max-width: 1600px;
+  width: 103%;
+  max-width: none;
   height: auto;
+  margin-top: 12px;
 }
 
 .hero-content {
