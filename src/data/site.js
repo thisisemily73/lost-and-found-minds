@@ -9,8 +9,8 @@ export const site = {
   // The round club logo (top bar + browser tab icon), also in /public.
   logo: 'logo.png',
 
-  // TODO: replace with real donation page (GoFundMe, Venmo, charity page...)
-  donateUrl: 'events.alz.org/fundraisers/alyapirincci/lost-and-found-minds',
+  // Donation page (always include https:// at the start of links)
+  donateUrl: 'https://events.alz.org/fundraisers/alyapirincci/lost-and-found-minds',
 
   email: 'lostandfoundminds0@gmail.com',
 
