@@ -137,6 +137,7 @@ html {
 }
 
 .navbar-links a:not(.btn) {
+  white-space: nowrap;
   color: var(--ribbon-purple);
   text-decoration: none;
   font-weight: 600;
@@ -169,7 +170,7 @@ html {
   background: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .navbar-toggle {
     display: block;
   }
@@ -181,9 +182,21 @@ html {
     left: 0;
     right: 0;
     flex-direction: column;
-    padding: 20px;
+    gap: 4px;
+    padding: 12px 20px 20px;
     background-color: var(--lavender);
     border-bottom: 1px solid var(--border-purple);
+    box-shadow: 0 8px 16px rgba(60, 20, 100, 0.12);
+  }
+
+  /* bigger tap targets in the phone menu */
+  .navbar-links a:not(.btn) {
+    padding: 10px 0;
+    font-size: 1.1rem;
+  }
+
+  .navbar-links .navbar-donate {
+    margin-top: 8px;
   }
 
   .navbar-links.is-open {
@@ -197,7 +210,8 @@ html {
 .hero {
   padding: 0 0 88px;
   text-align: center;
-  margin-bottom: -180px;
+  /* scales with the banner so it lines up at every screen size (-180px on big screens) */
+  margin-bottom: max(-180px, -14vw);
 }
 
 .hero-banner {
@@ -223,7 +237,8 @@ html {
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-  margin-top: -128px;
+  /* tucks the buttons into the empty space at the bottom of the banner (-128px on big screens) */
+  margin-top: max(-128px, -10vw);
 }
 
 /* ============================================================
@@ -518,4 +533,96 @@ html {
 
 .footer p {
   margin: 0;
+}
+
+/* ============================================================
+   Phones
+   ============================================================ */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  /* keep the flower hill flush against Support Us (the rule above would add a gap) */
+  .events {
+    padding-bottom: 0;
+  }
+
+  .support {
+    padding-top: 32px;
+  }
+
+  .section h2 {
+    font-size: 1.8rem;
+  }
+
+  .section .section-title {
+    margin-bottom: 24px;
+  }
+
+  .navbar-brand {
+    font-size: 1.05rem;
+  }
+
+  .hero {
+    padding-bottom: 56px;
+    margin-bottom: 0;
+  }
+
+  .hero-buttons {
+    margin-top: -2vw;
+    gap: 12px;
+  }
+
+  .hero-buttons .btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+
+  .story {
+    font-size: 1.05rem;
+  }
+
+  .goal-pillars {
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  .event-card {
+    flex-basis: 100%;
+    padding: 20px;
+  }
+
+  .event-flyer {
+    margin: -20px -20px 16px;
+  }
+
+  .ground {
+    margin-top: 40px;
+  }
+
+  .btn-large {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+  }
+
+  .support-plus {
+    margin: 32px 0 16px;
+  }
+
+  .contact-email {
+    overflow-wrap: anywhere; /* long email address wraps instead of overflowing */
+  }
+
+  .social-list li {
+    flex: 1 1 100%;
+  }
+
+  .social-button {
+    justify-content: center;
+  }
 }
