@@ -72,7 +72,7 @@ export const events = [
     location: 'Coffee Beanery',
     time: 'Any time during January 1-14',
     link: 'https://invi.tt/YDS1', // RSVP or more-info link
-    flyer: '', // e.g. 'coffee-beanery.png' (file goes in /public/flyers)
+    flyer: 'coffeebeanery_x_LFM.jpg', // e.g. 'coffee-beanery.png' (file goes in /public/flyers)
   },
   {
     date: 'Jan 16',
