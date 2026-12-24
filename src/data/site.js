@@ -4,7 +4,7 @@ export const site = {
   name: 'Lost & Found Minds',
 
   // The big ribbon artwork at the top of the page (lives in the /public folder).
-  heroImage: 'hero-banner.webp',
+  heroImage: 'hero_vectorized.svg',
 
   // The round club logo (top bar + browser tab icon), also in /public.
   logo: 'logo.png',

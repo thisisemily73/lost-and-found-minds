@@ -243,8 +243,8 @@ html {
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-  /* tucks the buttons into the empty space at the bottom of the banner (-128px on big screens) */
-  margin-top: max(-128px, -10vw);
+  /* tucks the buttons into the empty space at the bottom of the banner (-140px on big screens) */
+  margin-top: max(-140px);
 }
 
 /* ============================================================
