@@ -1,9 +1,9 @@
 // Firebase connection, used by the Memory Wall.
-// These settings identify the project; they are meant to be in website code
-// and are not secret. What people can read and write is controlled by the
+// The API key is NOT written here: it lives in .env.local (never committed to git),
+// as VITE_FIREBASE_API_KEY=... . What people can read and write is controlled by the
 // security rules in firestore.rules.
 const firebaseConfig = {
-  apiKey: 'AIzaSyBQrDsIcAOtkWm_S839d75JeTg8eDaEAsk',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: 'lost-and-found-minds.firebaseapp.com',
   projectId: 'lost-and-found-minds',
   storageBucket: 'lost-and-found-minds.firebasestorage.app',
