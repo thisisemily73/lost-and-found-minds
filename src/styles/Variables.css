@@ -5,21 +5,30 @@
     --ribbon-purple: #54237F; /* darkest ribbon purple: goal banner and contact/footer */
     --border-purple: #7E4EB6; /* card and photo borders, nav line */
 
-    --background-color: var(--lavender);
+    --background-color: #ffffff;
     --primary-color: var(--title-purple);
     --secondary-color: var(--ribbon-purple);
     --accent-color: var(--border-purple);
     --accent-light: #9167cc;
 
     --text-color: #1b1b1b;
-    --heading-color: var(--title-purple);
+    --heading-color: var(--deep-plum);
 
-    --button-bg: var(--title-purple);
-    --button-hover-bg: var(--ribbon-purple);
-    --button-text: var(--lavender);
+    /* editorial palette */
+    --deep-plum: #2E1A47;    /* headings, main buttons, Support section */
+    --deepest-plum: #22132F; /* footer */
+    --muted-text: #5B5566;   /* softer body text */
+    --soft-lavender: #F5F0FA; /* light section backgrounds */
+    --line: rgba(46, 26, 71, 0.12); /* thin borders */
+    --gold: #E2B95B;         /* forget-me-not centers */
 
-    --font-heading: 'Fredoka', 'Nunito', sans-serif; /* rounded + chunky, like the ribbon art */
+    --button-bg: var(--deep-plum);
+    --button-hover-bg: var(--title-purple);
+    --button-text: #fff;
+
+    --font-heading: 'Playfair Display', Georgia, serif; /* elegant serif, like the logo lettering */
     --font-body: 'Nunito', sans-serif;
+    --font-hand: 'Caveat', cursive; /* handwritten notes: event dates, memory names */
 
     --radius: 14px;
     --nav-height: 68px;

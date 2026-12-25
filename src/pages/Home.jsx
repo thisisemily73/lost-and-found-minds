@@ -7,7 +7,12 @@ import { Hero } from '../sections/Hero'
 import { OurStory } from '../sections/OurStory'
 import { OurGoal } from '../sections/OurGoal'
 import { Events } from '../sections/Events'
+import { OurTeam } from '../sections/OurTeam'
 import { SupportUs } from '../sections/SupportUs'
+// Memory Wall is switched off for now. To bring it back, un-comment this import and
+// the <MemoryWall /> line below, and add { id: 'memories', label: 'Memory Wall' } to navLinks in site.js.
+// import { MemoryWall } from '../sections/MemoryWall'
+import { ButterflyDivider } from '../components/ButterflyDivider'
 
 // The whole site is one scrolling page. Reorder sections here.
 export function Home() {
@@ -22,8 +27,11 @@ export function Home() {
       <Navbar />
       <main>
         <Hero />
-        <OurStory />
         <OurGoal />
+        <OurStory />
+        <ButterflyDivider />
+        {/* <MemoryWall /> */}
+        <OurTeam />
         <Events />
         <SupportUs />
       </main>

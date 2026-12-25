@@ -3,7 +3,7 @@ import { site, donate } from '../data/site'
 import { MailIcon } from '../components/Icons'
 import { socialIcons } from '../components/iconMaps'
 
-// Support Us (donate) + Contact + socials, on the dark purple background.
+// Support Us (donate + socials) beside the Contact form, on deep plum.
 export function SupportUs() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
@@ -21,23 +21,41 @@ export function SupportUs() {
 
   return (
     <section id="support" className="section support">
-      <div className="container support-inner">
+      <div className="container support-grid">
         <div className="support-donate">
-          <h2 className="section-title">{donate.heading}</h2>
+          <h2>
+            Support <em>Us</em>
+          </h2>
           <p>{donate.text}</p>
           <a className="btn btn-light btn-large" href={site.donateUrl} target="_blank" rel="noreferrer">
             {donate.buttonLabel}
           </a>
+
+          <ul className="social-list">
+            {site.socials.map((s) => {
+              const Icon = socialIcons[s.platform]
+              return (
+                <li key={s.platform}>
+                  <a className="social-button" href={s.url} target="_blank" rel="noreferrer">
+                    {Icon && <Icon width={24} height={24} />}
+                    <span>
+                      <strong>{s.platform}</strong>
+                      <br />
+                      {s.handle}
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
         </div>
 
-        <p className="support-plus" aria-hidden="true">+</p>
-
         <div className="support-contact">
-          <h2 className="section-title">Contact</h2>
+          <h2>Contact</h2>
           <p>
             Questions, ideas, or want to join? Email us at{' '}
             <a className="contact-email" href={`mailto:${site.email}`}>
-              <MailIcon width={18} height={18} /> {site.email}
+              <MailIcon width={16} height={16} /> {site.email}
             </a>
           </p>
 
@@ -52,30 +70,12 @@ export function SupportUs() {
             </label>
             <label>
               Message
-              <textarea name="message" rows={5} value={form.message} onChange={update} required />
+              <textarea name="message" rows={4} value={form.message} onChange={update} required />
             </label>
-            <button type="submit" className="btn btn-light">
+            <button type="submit" className="btn btn-solid">
               Send Message
             </button>
           </form>
-
-          <ul className="social-list">
-            {site.socials.map((s) => {
-              const Icon = socialIcons[s.platform]
-              return (
-                <li key={s.platform}>
-                  <a className="social-button" href={s.url} target="_blank" rel="noreferrer">
-                    {Icon && <Icon width={28} height={28} />}
-                    <span>
-                      <strong>{s.platform}</strong>
-                      <br />
-                      {s.handle}
-                    </span>
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
         </div>
       </div>
     </section>

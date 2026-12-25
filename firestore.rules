@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Security rules for the Memory Wall.
+// Anyone can read approved memories and submit a new one (which starts
+// unapproved). Nobody can edit or delete from the website; approve or
+// remove memories in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /memories/{memoryId} {
+      allow get, list: if resource.data.approved == true;
+
+      allow create: if request.resource.data.keys().hasOnly(['text', 'name', 'approved', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 3
+        && request.resource.data.text.size() <= 200
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.approved == false
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

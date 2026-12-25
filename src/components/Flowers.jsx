@@ -1,8 +1,10 @@
-// A hill with a row of hand-drawn style flowers that grow when it scrolls into view.
+// Hand-drawn hill of forget-me-nots (a symbol of Alzheimer's and dementia
+// awareness) that grow when it scrolls into view.
 // It sits between Events and Support Us; the hill's colour matches Support Us.
 
-const LINE = 'var(--ribbon-purple)'
-const LEAF = '#B99AE0'
+const LINE = 'var(--deep-plum)'
+const LEAF = '#A8BBA0' // soft sage
+const CENTER = 'var(--gold)'
 const W = 1000
 const H = 260
 const hillY = (x) => 215 - 45 * Math.sin((Math.PI * x) / W) // top of the hill at x
@@ -19,25 +21,50 @@ const TUFTS = Array.from({ length: 24 }, (_, i) => 20 + i * 41.5).map((x) => {
   return `M ${x - 6} ${y - 7} L ${x - 2} ${y} M ${x} ${y - 10} L ${x + 1} ${y} M ${x + 7} ${y - 6} L ${x + 3} ${y}`
 })
 
-// x position, stem height, petal colour
+// x position, stem height, petal colour (soft lavenders and periwinkles)
 const FLOWERS = [
-  [45, 70, '#F7F0FC'],
-  [125, 105, '#CDB0EC'],
-  [210, 80, '#E9DCF7'],
-  [295, 125, '#B48DDD'],
-  [385, 95, '#F7F0FC'],
-  [475, 140, '#CDB0EC'],
-  [565, 100, '#E9DCF7'],
-  [655, 130, '#B48DDD'],
-  [745, 90, '#F7F0FC'],
-  [835, 115, '#CDB0EC'],
-  [925, 75, '#E9DCF7'],
+  [45, 70, '#C9B8EE'],
+  [125, 105, '#A894E0'],
+  [210, 80, '#DCCFF5'],
+  [295, 125, '#9C86D8'],
+  [385, 95, '#C9B8EE'],
+  [475, 140, '#A894E0'],
+  [565, 100, '#DCCFF5'],
+  [655, 130, '#9C86D8'],
+  [745, 90, '#C9B8EE'],
+  [835, 115, '#A894E0'],
+  [925, 75, '#DCCFF5'],
 ]
+
+// one forget-me-not bloom: five separate round petals that just touch,
+// a white ring and a gold centre
+function Bloom({ cx, cy, r, color }) {
+  return (
+    <g>
+      {[0, 72, 144, 216, 288].map((angle) => {
+        const a = ((angle - 90) * Math.PI) / 180
+        return (
+          <circle
+            key={angle}
+            cx={cx + Math.cos(a) * r * 0.6}
+            cy={cy + Math.sin(a) * r * 0.6}
+            r={r * 0.4}
+            fill={color}
+            stroke={LINE}
+            strokeWidth="1.6"
+          />
+        )
+      })}
+      <circle cx={cx} cy={cy} r={r * 0.3} fill="#fff" stroke={LINE} strokeWidth="1.3" />
+      <circle cx={cx} cy={cy} r={r * 0.17} fill={CENTER} />
+    </g>
+  )
+}
 
 function Flower({ x, height, color, delay, flip }) {
   const base = hillY(x) + 4
   const top = base - height
-  const r = 9 + height / 20
+  const r = 10 + height / 20
   // leaf attached partway up the stem, alternating sides
   const ly = base - height * 0.38
   const s = flip ? -1 : 1
@@ -51,27 +78,16 @@ function Flower({ x, height, color, delay, flip }) {
         d={`M ${x} ${base} C ${x - 7} ${base - height / 2}, ${x + 7} ${top + height / 3}, ${x} ${top}`}
         pathLength="1"
         stroke={LINE}
-        strokeWidth="3"
+        strokeWidth="2.6"
         fill="none"
         strokeLinecap="round"
       />
       <g className="flower-leaf">
-        <path d={leaf} fill={LEAF} stroke={LINE} strokeWidth="2" strokeLinejoin="round" />
-        <path d={vein} fill="none" stroke={LINE} strokeWidth="1.3" strokeLinecap="round" />
+        <path d={leaf} fill={LEAF} stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" />
+        <path d={vein} fill="none" stroke={LINE} strokeWidth="1.2" strokeLinecap="round" />
       </g>
       <g className="flower-head">
-        {[0, 72, 144, 216, 288].map((angle) => (
-          <path
-            key={angle}
-            d={`M ${x} ${top} C ${x - r * 0.9} ${top - r * 0.6}, ${x - r * 0.6} ${top - r * 1.7}, ${x} ${top - r * 1.6} C ${x + r * 0.6} ${top - r * 1.7}, ${x + r * 0.9} ${top - r * 0.6}, ${x} ${top} Z`}
-            transform={`rotate(${angle} ${x} ${top})`}
-            fill={color}
-            stroke={LINE}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-        ))}
-        <circle cx={x} cy={top} r={r * 0.42} fill="var(--title-purple)" stroke={LINE} strokeWidth="2" />
+        <Bloom cx={x} cy={top} r={r} color={color} />
       </g>
     </g>
   )
@@ -89,16 +105,27 @@ export function Flowers({ grown }) {
         {/* makes the lines slightly wobbly, like they were drawn by hand */}
         <filter id="flower-sketch" filterUnits="userSpaceOnUse" x="-20" y="0" width={W + 40} height={H + 20}>
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
-          <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
       <g filter="url(#flower-sketch)">
         {FLOWERS.map(([x, height, color], i) => (
           <Flower key={x} x={x} height={height} color={color} delay={i * 0.12} flip={i % 2 === 1} />
         ))}
-        <path d={hillPath} fill="var(--ribbon-purple)" />
-        <path d={TUFTS.join(' ')} fill="none" stroke={LINE} strokeWidth="2" strokeLinecap="round" />
+        <path d={hillPath} fill="var(--deep-plum)" />
+        <path d={TUFTS.join(' ')} fill="none" stroke="#4A3363" strokeWidth="2" strokeLinecap="round" />
       </g>
+    </svg>
+  )
+}
+
+// A single forget-me-not, used where an event has no flyer yet.
+export function ForgetMeNot({ size = 80 }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
+      <path d="M 50 96 C 46 80, 54 66, 50 50" fill="none" stroke={LINE} strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M 50 74 Q 64 62 76 66 Q 66 78 50 74 Z" fill={LEAF} stroke={LINE} strokeWidth="1.6" strokeLinejoin="round" />
+      <Bloom cx={50} cy={32} r={20} color="#A894E0" />
     </svg>
   )
 }

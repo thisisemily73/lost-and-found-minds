@@ -5,16 +5,21 @@ export function OurGoal() {
   return (
     <section id="goal" className="section goal">
       <div className="container">
-        <h2>Our Goal</h2>
+        <h2 className="section-title">
+          Our <em>Goal</em>
+        </h2>
         <div className="goal-pillars">
           {goals.map((goal, i) => {
             const Icon = goalIcons[goal.icon]
             return (
               <div key={goal.title} className="goal-pillar">
-                <Icon width={44} height={44} />
-                <h3>
-                  {i + 1}. {goal.title}
-                </h3>
+                <div className="goal-top">
+                  <span className="goal-icon">
+                    <Icon width={26} height={26} />
+                  </span>
+                  <span className="goal-number">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3>{goal.title}</h3>
                 <p>{goal.text}</p>
               </div>
             )
